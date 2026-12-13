@@ -1,70 +1,35 @@
-# Getting Started with Create React App
+# Angga Muhammad Galih
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Portofolio pribadi dengan React dan Vite. Bahasa utama Indonesia. Pilihan bahasa disimpan secara lokal di browser.
 
-## Available Scripts
+## Menjalankan proyek
 
-In the project directory, you can run:
+Gunakan Node.js 22.12+ atau Node.js 24 dan npm.
 
-### `npm start`
+```sh
+npm ci
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Untuk menguji versi produksi secara lokal, jalankan `npm run build` lalu `npm run preview`. Hasil build berada di folder `build/`. Konfigurasi Vercel menggunakan Vite dan tetap memakai nama folder build versi sebelumnya.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Memperbarui isi
 
-### `npm test`
+- Edit kedua bahasa di `src/content.js`. Urutan bagian mengikuti daftar `sections`.
+- Edit komponen dan navigasi di `src/App.jsx` serta gaya responsif di `src/index.css`.
+- Empat ilustrasi konseptual di `public/chapters.webp` ditampilkan melalui `src/Artwork.jsx` saat halaman digulir. Proyek internal hanya memuat ringkasan pekerjaan.
+- Video beranda `public/typing.mp4` berdurasi 16 detik. Gambar `public/typing.webp` ditampilkan saat pemutar belum dimulai atau pengunjung memilih pengurangan gerakan.
+- Latar kontak `public/blue-hour.webp` merupakan ilustrasi anime yang dibuat dengan alat imagegen bawaan. Karakter ini fiktif. Musik orisinal di `src/music.js` memakai Web Audio dan diputar sesuai pilihan pengunjung.
+- Pembuka, efek langit dan animasi gulir ada di `src/Motion.jsx`. Pembuka bisa dilewati, diputar ulang dari bawah halaman, dan dinonaktifkan otomatis bila pengunjung memilih pengurangan gerakan di perangkatnya.
+- Jika domain berubah, sesuaikan alamat gambar Open Graph di `index.html`.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Font DM Sans dimuat dari paket Fontsource dan disajikan secara lokal. Lisensi ada di `public/credits.txt`.
 
-### `npm run build`
+## Blue Hour Studio
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- Mode otomatis memakai waktu lokal perangkat pengunjung. Pagi dimulai pukul 06.00, senja pukul 16.00 dan malam pukul 19.00. Pilihan manual bertahan sampai pengunjung memilih Otomatis. Jam pada bagian lokasi tetap menunjukkan WIB.
+- Pilihan suasana dan kontrol audio ada di `src/Studio.jsx`. Pilihan tema, bahasa, lagu dan volume disimpan di browser. Pemutaran audio membutuhkan tindakan pengunjung.
+- `src/Window.jsx` memasang ilustrasi pagi dan senja di kaca jendela, menambahkan jejak hujan dan menempatkan tombol di atas monitor. Aset gambar dibuat dengan ImageGen. Koordinat mengikuti video 1664 × 936.
+- Empat aransemen di `src/music.js` menggunakan Web Audio. Ikon awan mengaktifkan efek visual beserta suara hujan. Tombol Suara hujan pada pemutar mengontrol audionya secara terpisah.
+- Monitor dan tombol Terminal membuka `src/Console.jsx`. Terminal ini hanya menampilkan konten lokal untuk perintah yang dikenali. Gunakan help untuk daftar perintah. Tombol panah atas dan bawah menelusuri riwayat sesi, Tab melengkapi perintah dan Esc menutup terminal.
+- Untuk menguji kejutan Chelsea, klik logo Angga lima kali berturut-turut. Efek hilang setelah lima detik.
