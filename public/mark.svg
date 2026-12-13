@@ -1,5 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-<rect width="48" height="48" rx="12" fill="#0a1031"/>
-<path fill="none" stroke="#8ab5ff" stroke-linecap="round" stroke-linejoin="round" stroke-width="4" d="m14 15-9 9 9 9M34 15l9 9-9 9"/>
-<path stroke="#ff96d5" stroke-width="4" stroke-linecap="round" d="M28 9 20 39"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="sky" x2=".85" y2="1">
+      <stop stop-color="#233c8b"/>
+      <stop offset=".56" stop-color="#0c153e"/>
+      <stop offset="1" stop-color="#351b50"/>
+    </linearGradient>
+    <linearGradient id="bracket" x2="0" y2="1">
+      <stop stop-color="#b5e2ff"/>
+      <stop offset="1" stop-color="#739fff"/>
+    </linearGradient>
+    <linearGradient id="slash" x2=".4" y2="1">
+      <stop stop-color="#ffd4ec"/>
+      <stop offset="1" stop-color="#ff77c8"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#sky)" stroke="#748cf1" stroke-width="1.5"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6">
+    <path stroke="url(#bracket)" d="M20 20 8 32l12 12m24-24 12 12-12 12"/>
+    <path stroke="url(#slash)" d="M37 13 27 51"/>
+  </g>
 </svg>

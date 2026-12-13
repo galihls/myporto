@@ -184,6 +184,68 @@ function Location() {
   )
 }
 
+const specialties = ['Software Developer', 'Software Quality Assurance', 'Network Operations']
+
+function Occupation({ opening, paused }) {
+  const [{ title, length }, setRole] = useState({ title: specialties[0], length: 0 })
+  const line = useRef(null)
+
+  useEffect(() => {
+    if (opening || paused) return
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let index = 0
+    let count = 0
+    let deleting = false
+    let timer
+    let visible = false
+
+    function tick() {
+      const current = specialties[index]
+      count += deleting ? -1 : 1
+      setRole({ title: current, length: count })
+      let delay = deleting ? 26 : 53
+      if (count === current.length) {
+        deleting = true
+        delay = 2400
+      } else if (count === 0) {
+        deleting = false
+        index = (index + 1) % specialties.length
+        delay = 150
+      }
+      timer = setTimeout(tick, delay)
+    }
+    function sync() {
+      clearTimeout(timer)
+      if (visible && !document.hidden && !reduced.matches) timer = setTimeout(tick, 170)
+    }
+    setRole({ title: specialties[0], length: 0 })
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      sync()
+    })
+    observer.observe(line.current)
+    document.addEventListener('visibilitychange', sync)
+    reduced.addEventListener('change', sync)
+    return () => {
+      clearTimeout(timer)
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      reduced.removeEventListener('change', sync)
+    }
+  }, [opening, paused])
+
+  return (
+    <p className="occupation" lang="en" ref={line}>
+      <Terminal aria-hidden="true" />
+      <span className="specialties">{specialties.join(' · ')}</span>
+      <span className="typed-role" aria-hidden="true">
+        {paused ? title : title.slice(0, length)}
+      </span>
+      {!paused && <i aria-hidden="true" />}
+    </p>
+  )
+}
+
 function Hero({ t, opening, lang, scene, openShell }) {
   const terminalLabel = lang === 'id' ? 'Buka terminal dari monitor' : 'Open terminal from monitor'
   const player = useRef(null)
@@ -259,11 +321,7 @@ function Hero({ t, opening, lang, scene, openShell }) {
           <h1>
             Angga <em>Galih.</em>
           </h1>
-          <p className="occupation" lang="en">
-            <Terminal aria-hidden="true" />
-            <span>Software Developer</span>
-            <i />
-          </p>
+          <Occupation opening={opening} paused={paused} />
           <div className="actions">
             <a href="#projects" className="button primary">
               {t.view}

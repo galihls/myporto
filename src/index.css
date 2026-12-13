@@ -298,7 +298,7 @@ em {
   height: 1.03em;
   margin-left: -0.28em;
   background: var(--accent);
-  animation: blink 1.25s steps(2, end) 3;
+  animation: blink 1s steps(1, end) infinite;
 }
 @keyframes blink {
   50% {
@@ -776,7 +776,7 @@ dialog .art {
     margin: 8px 0 17px;
   }
   .occupation {
-    font-size: clamp(16px, 4.4vw, 22px);
+    font-size: min(4.9vw, clamp(16px, 4.4vw, 22px));
   }
   .actions {
     margin-top: 24px;
@@ -1194,22 +1194,37 @@ dialog .art {
 .hero-copy .socials {
   animation-delay: 0.41s;
 }
-.occupation span {
-  white-space: nowrap;
-  display: inline-block;
+.typed-role {
+  min-height: 1.3em;
+  white-space: pre;
+}
+.specialties {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  animation: type 0.92s 0.23s steps(18) backwards;
-  max-width: 18ch;
+  clip-path: inset(50%);
+}
+@media (prefers-reduced-motion: reduce) {
+  .occupation .typed-role,
+  .occupation i {
+    display: none;
+  }
+  .occupation .specialties {
+    position: static;
+    width: auto;
+    max-width: 28ch;
+    height: auto;
+    clip-path: none;
+    text-wrap: balance;
+  }
+  .occupation svg {
+    flex: none;
+  }
 }
 .opening ~ main .hero-copy > *,
-.opening ~ main .occupation span,
 .opening ~ main .occupation i {
   animation-play-state: paused;
-}
-@keyframes type {
-  from {
-    max-width: 0;
-  }
 }
 @keyframes hero-entry {
   from {
